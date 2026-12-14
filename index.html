@@ -94,7 +94,7 @@ const BOOKS = [{"t": "أسرار وحيل تعلم اللغة الفرنسية �
 const grid = document.getElementById('grid');
 const q = document.getElementById('q');
 let cat = 'all';
-function fmt(n){ return n.toLocaleString('fr-DZ').replace(/\u202f|\u00a0/g,' '); }
+function fmt(n){ return String(n); }
 function render(){
   const term = q.value.trim();
   const list = BOOKS.filter(b => (cat==='all' || b.c===cat) && (!term || b.t.includes(term) || b.d.includes(term)));
@@ -105,7 +105,7 @@ function render(){
     const payUrl = (b.p in PAYHIP_VARS) ? PAYHIP_VARS[b.p] : b.p;
     return '<article class="card"><img src="'+b.img+'" alt="غلاف '+b.t+'" loading="lazy"><div class="in">'
       + '<h3>'+b.t+'</h3><p>'+b.d+'</p>'
-      + '<div class="price">'+fmt(price)+' دج <small>/ PDF</small></div>'
+      + '<div class="price"><bdi dir="ltr">'+fmt(price)+'</bdi> دج <small>/ PDF</small></div>'
       + '<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+WHATSAPP_NUMBER+'?text='+msg+'">اطلب عبر واتساب</a>'
       + (payUrl ? '<a class="btn pay" target="_blank" rel="noopener" href="'+payUrl+'">أو اشترِ باليورو على Payhip</a>' : '')
       + '</div></article>';
